@@ -27,3 +27,17 @@ Currently 3 modes are supported:
 - Relay Mode
 
 ## Usage
+### Command
+`kcptube config.conf`
+or
+`kcptube config1.conf config2.conf`
+If there are multiple files, you can then add them.
+
+#### Examples of Client and Server Mode
+Please refer [General Configuration](./General-Configurations%EF%BC%9A-Client-%E2%86%94-Server) introduction page
+
+#### Example of Realy Mode
+Please refer [Relay Mode Configuration](./Relay-Mode-Configurations) introduction page
+
+## Parameters
+Please refer [parameter list](./Parameters)
