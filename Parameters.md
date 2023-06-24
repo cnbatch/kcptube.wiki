@@ -2,6 +2,8 @@
 
 |  Name   | Value  | Require |Note|
 |  ----  | ----  | :----: | ---- |
+| mode  | client<br>server<br>relay |Yes|Client Mode<br>Server Mode<br>Relay Node Mode|
+| listen_on | domain name or IP address |No|domain name / IP address only|
 | listen_port | 1 - 65535 |Yes|Port ranges can be specified when running as a server mode|
 | destination_port | 1 - 65535 |Yes|Port ranges can be specified when running as a client mode|
 | destination_address  | IP address, domain name |Yes|Brackets are not required when filling in an IPv6 address|
@@ -27,6 +29,8 @@
 | [listener] | N/A |Yes<br>(Relay Mode only)|Section Name of Relay Mode, KCP settings for specifying the listening mode<br>This tag represents data exchanged with the client|
 | [forwarder] | N/A  |Yes<br>(Relay Mode only)|Section Name of Relay Mode, KCP settings for specifying the forwarding mode<br>This tag represents data exchanged with the server|
 
+Note: `encryption_algorithm` and `encryption_password` must be consistent at both ends of the communication.
+
 ## outbound_bandwidth and inbound_bandwidth
 Available suffixes: K / M / G
 
@@ -43,6 +47,8 @@ The suffix is case-sensitive, uppercase is calculated as binary (1024), lowercas
 - Entering 1G represents a bandwidth of 1 Gbps (1024 Mbps)
 
 Please note that it is bps (Bits Per Second), not Bps (Bytes Per Second).
+
+This bandwidth values should not larger than your actual bandwidth, otherwise this will cause the sending window to be congested and cause blocking.
 
 ## KCP Mode Default Values
 | Fast Mode    | kcp_sndwnd | kcp_rcvwnd|kcp_nodelay|kcp_interval|kcp_resend|kcp_nc |
