@@ -1,3 +1,7 @@
+Note: The value of MTU here refers to the value set by calling ikcp_setmtu(). It also refers to the length of the data content within a UDP packet
+
+## Calculation of MTU Value
+
 If the MTU value needs to be specified, it can be calculated by subtracting the IP header size from the MTU value of the network link where the device is located.
 
 For example, the network for IPoE may have an MTU value of 1500, while the network for PPPoE may have an MTU value of 1492. The size of the IP header is approximately 40 bytes. Thus, KCPTube's MTU value can be calculated as follows:
