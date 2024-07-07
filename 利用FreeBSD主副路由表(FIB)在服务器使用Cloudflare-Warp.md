@@ -10,6 +10,7 @@ setfib 1 xray run -c ./config.json
 ```
 这样xray-core就会改成使用1号路由表。<br />
 
+***
 
 第二个做法：调用[setsockopt](https://man.freebsd.org/cgi/man.cgi?setsockopt)设置`SO_SETFIB`选项
 ```
@@ -18,12 +19,14 @@ setsockopt(s, SOL_SOCKET, SO_SETFIB, (void *)&fib, sizeof(fib));
 ```
 nginx就是这样做的。
 
+***
+
 第一种做法更加通用，本文就是基于第一种做法。
 
 ## 常规代理模式
 在 [常规配置模式：客户端 ↔ 服务端](./常规配置模式：客户端-↔-服务端) 的流程图已经提到过，kcptube是用作管道的。
 
-一般来说，kcptube会拿去这样使用：
+某些情况下，kcptube会这样用：
 ```mermaid
 graph LR;
     A[shadowsocks] <--> B[KCPTube 客户端];
