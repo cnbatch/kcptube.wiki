@@ -111,7 +111,12 @@ wireguard_interfaces="wg0 wg1"
 
 FreeBSD目前并没有专门的复制工具，我做了个临时程序[fibmgr](https://github.com/cnbatch/fibmgr)暂时用用。
 
-首先，运行以下命令
+首先，运行以下命令，解压并复制到 /usr/local/bin/
+```
+tar xf fibmgr-static.tar.xz
+cp fibmgr /usr/local/bin/
+```
+接着，运行以下命令创建RC启动脚本
 ```
 touch /usr/local/etc/rc.d/fibmgr
 chmod +x /usr/local/etc/rc.d/fibmgr
