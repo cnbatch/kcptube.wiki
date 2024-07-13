@@ -23,7 +23,7 @@ nginx就是这样做的。
 
 第一种做法更加通用，本文就是基于第一种做法。
 
-## 常规代理模式
+# 常规代理模式
 在 [常规配置模式：客户端 ↔ 服务端](./常规配置模式：客户端-↔-服务端) 的流程图已经提到过，kcptube是用作管道的。
 
 某些情况下，kcptube会这样用：
@@ -175,3 +175,28 @@ fibmgr_enable="YES"
 
 ## 其他注意事项
 如果系统中已经存在其他wireguard连接，并且需要使用主路由表（0号表），建议在这些连接的配置文件当中的`[Interface]`新增`Table = 0`条目，以免路由条目自动出现在其它路由表。
+
+# 灵活指向模式
+有些时候，可能会使用这样的连接方式：
+```mermaid
+graph TD;
+    A["shadowsocks (client)"] <--> B[KCPTube 客户端];
+    B <--> C[Internet];
+    C <--> D["FIB1\nKCPTube 服务端\nFIB2"];
+    D <--> E["Internet"];
+    E <--> F["shadowsocks (server)"];
+```
+对于这种用法，可以使用`fib_ingress`以及`fib_egress`选项指定出入口，就像这样：
+```
+mode=server
+kcp=regular3
+inbound_bandwidth=1G
+outbound_bandwidth=1G
+listen_port=3000-4000
+destination_port=6000
+destination_address=::1
+encryption_password=qwerty1234
+encryption_algorithm=AES-GCM
+fib_ingress=1
+fib_ingress=2
+```
